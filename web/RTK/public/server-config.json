@@ -1,0 +1,8 @@
+{
+  "apiBaseUrl": "/api/app",
+  "baseUrl": "",
+  "socketUrl": "/api/app",
+  "featureFlags": {
+    "enableChat": false
+  }
+}

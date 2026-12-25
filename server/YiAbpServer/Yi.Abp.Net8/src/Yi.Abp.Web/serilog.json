@@ -1,0 +1,80 @@
+﻿{
+  "Serilog": {
+    "Using": [ "Serilog.Sinks.Console", "Serilog.Sinks.File" ],
+    "MinimumLevel": {
+      "Default": "Debug",
+      "Override": {
+        "Microsoft": "Warning",
+        "System": "Error"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [{Level}] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 1. Verbose (最低级别日志)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Verbose/Verbose_.log",
+          "restrictedToMinimumLevel": "Verbose",
+          "rollingInterval": "Day", // 生成如 Verbose_20250403.log  
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [VB] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 2. Debug (调试信息)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Debug/Debug_.log",
+          "restrictedToMinimumLevel": "Debug",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [{Level}] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 3. Information (常规信息)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Info/Info_.log",
+          "restrictedToMinimumLevel": "Information",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [{Level}] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 4. Warning (警告)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Warning/Warning_.log",
+          "restrictedToMinimumLevel": "Warning",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [⚠️{Level}⚠️] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 5. Error (错误)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Error/Error_.log",
+          "restrictedToMinimumLevel": "Error",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [⚠️{Level}⚠️] {Message}{NewLine}{Exception}"
+        }
+      },
+      // 6. Fatal (致命错误)
+      {
+        "Name": "File",
+        "Args": {
+          "path": "iotHublogs/Fatal/Fatal_.log",
+          "restrictedToMinimumLevel": "Fatal",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{SourceContext}] {Timestamp:yyyy-MM-dd HH:mm:ss} [💀{Level}💀] {Message}{NewLine}{Exception}"
+        }
+      }
+    ]
+  }
+}

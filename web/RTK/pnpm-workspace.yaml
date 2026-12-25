@@ -1,0 +1,9 @@
+shamefullyHoist: true
+allowBuilds:
+  "@swc/core": true
+  esbuild: true
+  vue-demi: true
+  typeit: true
+  canvas: false
+  core-js: false
+  es5-ext: false
