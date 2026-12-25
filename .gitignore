@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Keep frontend source directories and base .env
+!web/RTK/.env
+!web/RTK/src/api/log/
+!web/RTK/src/views/portproxy/logs/
+
